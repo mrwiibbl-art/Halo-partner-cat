@@ -149,17 +149,7 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
 body.locked > *:not(.gate){display:none}
 </style>
 </head>
-<body class="locked">
-
-<div class="gate" id="gateScreen">
-  <div class="gate-box">
-    <h1>HALO — <em>Partner Catalogue</em></h1>
-    <div class="gate-sub">Team access only</div>
-    <input class="gate-input" type="password" id="gatePw" placeholder="Enter password" autocomplete="off">
-    <button class="gate-btn" id="gateBtn">Enter</button>
-    <div class="gate-err" id="gateErr">Incorrect password — try again</div>
-  </div>
-</div>
+<body>
 
 <div class="header">
   <h1>Halo Chauffeurs — <em>Partner Catalogue</em></h1>
@@ -299,40 +289,6 @@ body.locked > *:not(.gate){display:none}
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════
-//  PASSWORD GATE — keeps casual visitors & search engines out.
-//  Not real security (visible in page source) — fine for now
-//  since there's nothing sensitive here yet. Revisit if that changes.
-// ═══════════════════════════════════════════════════════════
-const SITE_PASSWORD = 'halo2026'; // change this to whatever you like
-
-function checkGate() {
-  const stored = sessionStorage.getItem('halo_gate_ok');
-  if (stored === 'yes') {
-    document.body.classList.remove('locked');
-  }
-}
-
-document.getElementById('gateBtn').addEventListener('click', tryUnlock);
-document.getElementById('gatePw').addEventListener('keydown', e => {
-  if (e.key === 'Enter') tryUnlock();
-});
-
-function tryUnlock() {
-  const val = document.getElementById('gatePw').value;
-  if (val === SITE_PASSWORD) {
-    sessionStorage.setItem('halo_gate_ok', 'yes');
-    document.body.classList.remove('locked');
-    document.getElementById('gateErr').classList.remove('show');
-  } else {
-    document.getElementById('gateErr').classList.add('show');
-    document.getElementById('gatePw').value = '';
-    document.getElementById('gatePw').focus();
-  }
-}
-
-checkGate();
-
 // ═══════════════════════════════════════════════════════════
 //  CONFIG — paste your Apps Script Web App URL here
 // ═══════════════════════════════════════════════════════════
