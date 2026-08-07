@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Halo Chauffeurs – Partner & Destination Catalogue</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -132,9 +133,33 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
 /* Loading state */
 .loading-msg{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1}
 .loading-msg h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy);margin-bottom:8px}
+
+/* ── Password Gate ── */
+.gate{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-box{background:#fff;border-radius:4px;padding:40px 36px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.gate-box h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.6rem;color:var(--navy);margin-bottom:6px}
+.gate-box h1 em{font-style:italic;color:var(--gold)}
+.gate-sub{font-size:.7rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:22px}
+.gate-input{width:100%;border:1px solid var(--mist);padding:11px 14px;font-family:'Jost',sans-serif;font-size:.9rem;outline:none;border-radius:2px;background:var(--cream);text-align:center;letter-spacing:.05em;transition:border .2s}
+.gate-input:focus{border-color:var(--teal);background:#fff}
+.gate-btn{width:100%;margin-top:10px;background:var(--navy);color:#fff;border:none;padding:11px;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+.gate-btn:hover{background:var(--teal)}
+.gate-err{color:#c44;font-size:.72rem;margin-top:10px;display:none}
+.gate-err.show{display:block}
+body.locked > *:not(.gate){display:none}
 </style>
 </head>
-<body>
+<body class="locked">
+
+<div class="gate" id="gateScreen">
+  <div class="gate-box">
+    <h1>HALO — <em>Partner Catalogue</em></h1>
+    <div class="gate-sub">Team access only</div>
+    <input class="gate-input" type="password" id="gatePw" placeholder="Enter password" autocomplete="off">
+    <button class="gate-btn" id="gateBtn">Enter</button>
+    <div class="gate-err" id="gateErr">Incorrect password — try again</div>
+  </div>
+</div>
 
 <div class="header">
   <h1>Halo Chauffeurs — <em>Partner Catalogue</em></h1>
@@ -274,6 +299,40 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
 </div>
 
 <script>
+// ═══════════════════════════════════════════════════════════
+//  PASSWORD GATE — keeps casual visitors & search engines out.
+//  Not real security (visible in page source) — fine for now
+//  since there's nothing sensitive here yet. Revisit if that changes.
+// ═══════════════════════════════════════════════════════════
+const SITE_PASSWORD = 'halo2026'; // change this to whatever you like
+
+function checkGate() {
+  const stored = sessionStorage.getItem('halo_gate_ok');
+  if (stored === 'yes') {
+    document.body.classList.remove('locked');
+  }
+}
+
+document.getElementById('gateBtn').addEventListener('click', tryUnlock);
+document.getElementById('gatePw').addEventListener('keydown', e => {
+  if (e.key === 'Enter') tryUnlock();
+});
+
+function tryUnlock() {
+  const val = document.getElementById('gatePw').value;
+  if (val === SITE_PASSWORD) {
+    sessionStorage.setItem('halo_gate_ok', 'yes');
+    document.body.classList.remove('locked');
+    document.getElementById('gateErr').classList.remove('show');
+  } else {
+    document.getElementById('gateErr').classList.add('show');
+    document.getElementById('gatePw').value = '';
+    document.getElementById('gatePw').focus();
+  }
+}
+
+checkGate();
+
 // ═══════════════════════════════════════════════════════════
 //  CONFIG — paste your Apps Script Web App URL here
 // ═══════════════════════════════════════════════════════════
