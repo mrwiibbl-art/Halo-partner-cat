@@ -21,8 +21,12 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
 .header h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(1.7rem,3vw,2.3rem);color:#fff;margin-bottom:5px}
 .header h1 em{font-style:italic;color:var(--gold)}
 .header-sub{font-size:.75rem;letter-spacing:.15em;color:rgba(255,255,255,.45);text-transform:uppercase;margin-bottom:14px}
-.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:4px 12px;font-size:.68rem;letter-spacing:.08em;color:rgba(255,255,255,.65);border-radius:2px}
+.pill.sync-ok{border-color:rgba(42,154,74,.5);color:#7fd99a}
+.pill.sync-bad{border-color:rgba(210,60,60,.5);color:#e88}
+.add-btn{margin-left:auto;background:var(--gold);color:var(--navy);border:none;padding:8px 18px;font-family:'Jost',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.06em;cursor:pointer;border-radius:2px;transition:all .2s}
+.add-btn:hover{background:#fff}
 
 /* ── Controls ── */
 .controls{background:#fff;border-bottom:1px solid var(--mist);padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(15,30,53,.07)}
@@ -82,6 +86,7 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
 .field-label{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;display:flex;justify-content:space-between}
 .saved-flash{font-size:.6rem;color:#2a9a4a;opacity:0;transition:opacity .3s}
 .saved-flash.on{opacity:1}
+.saved-flash.saving{opacity:1;color:var(--gold)}
 .field-input{width:100%;border:1px solid var(--mist);padding:5px 9px;font-family:'Jost',sans-serif;font-size:.74rem;color:var(--text);outline:none;border-radius:2px;background:var(--cream);transition:border .2s}
 .field-input:focus{border-color:var(--teal);background:#fff}
 .field-textarea{width:100%;border:1px solid var(--mist);padding:5px 9px;font-family:'Jost',sans-serif;font-size:.72rem;color:var(--text);outline:none;border-radius:2px;background:var(--cream);resize:vertical;min-height:52px;line-height:1.55;transition:border .2s}
@@ -94,10 +99,39 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
 .btn-met{background:none;border:1px solid var(--mist);color:var(--muted)}.btn-met:hover{border-color:var(--navy)}
 .btn-met.met{border-color:#2a9a4a;color:#2a9a4a;background:rgba(42,154,74,.06)}
 .btn-email{background:var(--teal);color:#fff}.btn-email:hover{background:var(--navy)}
+.btn-edit{background:none;border:1px solid var(--mist);color:var(--muted)}.btn-edit:hover{border-color:var(--gold);color:#9a7a30}
+.btn-del{background:none;border:1px solid var(--mist);color:#c44}.btn-del:hover{border-color:#c44;background:rgba(200,60,60,.06)}
 
 .empty{text-align:center;padding:50px;color:var(--muted);grid-column:1/-1}
 .empty h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--navy);margin-bottom:6px}
-@media(max-width:580px){.main{padding:10px}.grid{grid-template-columns:1fr}.controls{padding:10px 12px}}
+@media(max-width:580px){.main{padding:10px}.grid{grid-template-columns:1fr}.controls{padding:10px 12px}.add-btn{margin-left:0;width:100%}}
+
+/* ── Modal (Add / Edit form) ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,30,53,.7);z-index:1000;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:4px;max-width:560px;width:100%;padding:26px 26px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--navy);margin-bottom:4px}
+.modal-sub{font-size:.72rem;color:var(--muted);margin-bottom:18px}
+.form-row{margin-bottom:12px}
+.form-row.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-label{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:block}
+.form-label .req{color:#c44}
+.form-input,.form-select,.form-textarea{width:100%;border:1px solid var(--mist);padding:8px 10px;font-family:'Jost',sans-serif;font-size:.82rem;color:var(--text);outline:none;border-radius:2px;background:var(--cream);transition:border .2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--teal);background:#fff}
+.form-textarea{resize:vertical;min-height:70px;line-height:1.5}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding-top:16px;border-top:1px solid var(--mist)}
+.mbtn{padding:9px 20px;font-size:.75rem;letter-spacing:.05em;font-family:'Jost',sans-serif;border:none;cursor:pointer;border-radius:2px;transition:all .2s}
+.mbtn-cancel{background:none;border:1px solid var(--mist);color:var(--muted)}
+.mbtn-cancel:hover{border-color:var(--navy);color:var(--navy)}
+.mbtn-save{background:var(--navy);color:#fff}
+.mbtn-save:hover{background:var(--teal)}
+.mbtn-save:disabled{opacity:.5;cursor:wait}
+.modal-error{background:rgba(200,60,60,.08);border:1px solid rgba(200,60,60,.3);color:#a33;padding:8px 12px;font-size:.72rem;border-radius:2px;margin-bottom:12px;display:none}
+.modal-error.show{display:block}
+
+/* Loading state */
+.loading-msg{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1}
+.loading-msg h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy);margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -108,7 +142,8 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
   <div class="pills">
     <div class="pill">📍 Approx. road miles from base</div>
     <div class="pill">🟢 Green priority = contact first</div>
-    <div class="pill">💾 Notes & contacts save in browser</div>
+    <div class="pill" id="syncPill">☁️ Connecting…</div>
+    <button class="add-btn" id="addBtn">+ Add Venue</button>
   </div>
 </div>
 
@@ -140,395 +175,170 @@ body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min
   <span style="margin-left:auto">Showing <strong id="sVis">0</strong> of <strong id="sTotal">0</strong></span>
 </div>
 
-<div class="main"><div class="grid" id="grid"></div></div>
+<div class="main"><div class="grid" id="grid"><div class="loading-msg"><h3>Loading partner catalogue…</h3><p>Fetching the latest shared data</p></div></div></div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle">Add a Venue</h2>
+    <div class="modal-sub">Fields marked * are required. Everything else can be filled in later.</div>
+    <div class="modal-error" id="modalError"></div>
+
+    <div class="form-row">
+      <label class="form-label">Venue Name <span class="req">*</span></label>
+      <input class="form-input" id="f_name" placeholder="e.g. The Seafood Restaurant">
+    </div>
+
+    <div class="form-row two">
+      <div>
+        <label class="form-label">Category <span class="req">*</span></label>
+        <select class="form-select" id="f_cat">
+          <option value="rental">🏡 Rental</option>
+          <option value="prospect">🎯 Prospect</option>
+          <option value="dining">🍽 Dining</option>
+          <option value="vineyard">🍷 Vineyard</option>
+          <option value="surf">🏄 Surf</option>
+          <option value="hotel">🏨 Hotel</option>
+          <option value="attraction">🌊 Attraction</option>
+          <option value="pasty">🥟 Pasty</option>
+          <option value="historic">🏰 Historic / Viewpoint</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Type Label</label>
+        <input class="form-input" id="f_label" placeholder="e.g. Fine Dining">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">Address</label>
+      <input class="form-input" id="f_addr" placeholder="Full address with postcode">
+    </div>
+
+    <div class="form-row two">
+      <div>
+        <label class="form-label">Distance (miles from base)</label>
+        <input class="form-input" id="f_dist" type="number" step="0.1" placeholder="e.g. 5.5">
+      </div>
+      <div>
+        <label class="form-label">Priority</label>
+        <select class="form-select" id="f_priority">
+          <option value="high">High — contact first</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Further afield</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row two">
+      <div>
+        <label class="form-label">Rating (out of 5)</label>
+        <input class="form-input" id="f_rating" type="number" step="0.1" min="0" max="5" placeholder="e.g. 4.7">
+      </div>
+      <div>
+        <label class="form-label">Number of Reviews</label>
+        <input class="form-input" id="f_reviews" type="number" placeholder="e.g. 250">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">Contact (email or phone)</label>
+      <input class="form-input" id="f_contact" placeholder="name@example.com or 01234 567890">
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">Opening Hours</label>
+      <input class="form-input" id="f_hours" placeholder="e.g. Daily 9am–5pm">
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">Badge (optional highlight, e.g. "Closest")</label>
+      <input class="form-input" id="f_badge" placeholder="Leave blank for none">
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" id="f_desc" placeholder="What makes this venue worth including? Any tips for booking?"></textarea>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">Notes (internal, team-visible)</label>
+      <textarea class="form-textarea" id="f_notes" placeholder="Meeting dates, key contacts, next steps…"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="mbtn mbtn-cancel" id="modalCancel">Cancel</button>
+      <button class="mbtn mbtn-save" id="modalSave">Save Venue</button>
+    </div>
+  </div>
+</div>
 
 <script>
-// ─────────────────────────────────────────────
-//  VENUE DATA
-// ─────────────────────────────────────────────
-const V = [
-
-  // ═══ YOUR 15 IDENTIFIED SITES ════════════════════════════════════════
-
-  { name:"The Regal", cat:"attraction", label:"Cinema & Theatre",
-    addr:"The Platt, Wadebridge PL27 7AD", dist:7, rating:4.7, reviews:633,
-    priority:"medium", contact:"",
-    desc:"Historic cinema and theatre in Wadebridge. Excellent wet-weather option or evening cultural experience — great for off-season bookings and clients wanting something different.",
-    hours:"Show dependent" },
-
-  { name:"Hawksfield Artisan Village", cat:"attraction", label:"Artisan Village",
-    addr:"A39, Wadebridge PL27 7LR", dist:8.5, rating:4.2, reviews:59,
-    priority:"medium", contact:"",
-    desc:"Artisan shops, cafés, Finisterre flagship store and a farm shop on the Atlantic Highway. Good mid-route browse stop for guests who enjoy shopping and local produce. Dog-friendly throughout.",
-    hours:"Daily 8:30am–5pm" },
-
-  { name:"Strong Adolfo's Café", cat:"dining", label:"Café & Coffee",
-    addr:"St Breock, Wadebridge PL27 7LR", dist:8.5, rating:4.5, reviews:987,
-    priority:"high", contact:"nat@strongadolfos.com", badge:"Contact Known",
-    desc:"Excellent coffee, brilliant food — highly rated with nearly 1,000 reviews. Located at Hawksfield so combines naturally as a stop. Contact already identified.",
-    hours:"Daily 8:30am–4pm" },
-
-  { name:"Camel Valley Vineyard", cat:"vineyard", label:"Vineyard",
-    addr:"Nanstallon, Bodmin PL30 5LG", dist:13, rating:4.7, reviews:209,
-    priority:"high", contact:"",
-    desc:"Cornwall's most celebrated vineyard — award-winning sparkling wine, excellent guided tours and a stunning terrace with valley views. Perfect for 4hr+ itineraries heading inland along the Camel Valley.",
-    hours:"Mon–Fri 9am–5pm" },
-
-  { name:"Bodmin Jail Dark Walk & Hotel", cat:"hotel", label:"Unique Hotel & Attraction",
-    addr:"Scarlett's Well Rd, Bodmin PL31 2PL", dist:22, rating:4.6, reviews:521,
-    priority:"medium", contact:"",
-    desc:"Spectacular converted Victorian jail — stunning design, unique atmosphere. Afternoon tea in The Chapel champagne bar is outstanding. A compelling experience for adventurous clients and also a strong hotel referral target.",
-    hours:"Open 24hrs" },
-
-  { name:"St Moritz Hotel", cat:"hotel", label:"Luxury Hotel",
-    addr:"Trebetherick, Rock PL27 6SD", dist:6, rating:4.5, reviews:300,
-    priority:"high", contact:"", badge:"Priority Partner",
-    desc:"Luxury hotel in Trebetherick, moments from Rock. Guests here are exactly the right demographic for Halo Chauffeurs. Key referral partnership to establish early — one of the first hotel calls to make.",
-    hours:"Open 24hrs" },
-
-  { name:"The Well Parc Hotel", cat:"hotel", label:"Hidden Gem",
-    addr:"Dobbin Ln, Trevone, Padstow PL28 8QN", dist:3, rating:4.2, reviews:168,
-    priority:"medium", contact:"",
-    desc:"✦ DEALER'S CHOICE — stunning views, excellent handmade pizzas, good steak, real local colour. Slightly shabby interior but full of charm. Not a headline destination — an insider gem for the right client at the right moment. The kind of place that makes you look like you really know Cornwall.",
-    hours:"Check locally" },
-
-  { name:"WAX at Watergate Bay", cat:"dining", label:"Coastal Bar & Restaurant",
-    addr:"Watergate Bay TR8 4AB", dist:13, rating:4.3, reviews:991,
-    priority:"high", contact:"",
-    desc:"Relaxed beachside bar and restaurant at Watergate Bay. Great atmosphere, inventive food and drinks. Natural post-surf casual dining — pairs perfectly with surf school bookings at Watergate Bay.",
-    hours:"Daily 11am–9pm" },
-
-  { name:"Carnglaze Caverns", cat:"attraction", label:"Underground Attraction",
-    addr:"St Neot, Liskeard PL14 6HQ", dist:35, rating:4.5, reviews:2180,
-    priority:"low", contact:"",
-    desc:"Spectacular slate caverns with a subterranean lake — completely unique. Live music events held underground. Worth including for bespoke full-day routes heading east. A special occasion destination that will genuinely astonish guests.",
-    hours:"Daily 10am–4pm" },
-
-  { name:"Buns & Things", cat:"dining", label:"Street Food — Local Colour",
-    addr:"Tower Garage, Tower Road, Wadebridge", dist:7, rating:4.7, reviews:200,
-    priority:"medium", contact:"",
-    desc:"✦ LOCAL COLOUR — excellent street food, honest and unpretentious. Perfect palate cleanser for clients wanting a break from high-end restaurant eating. A curated insider recommendation that demonstrates real local knowledge — guests will love you for suggesting it.",
-    hours:"Check locally" },
-
-  { name:"Hall for Cornwall", cat:"attraction", label:"Theatre & Arts Venue",
-    addr:"Back Quay, Truro TR1 2LL", dist:30, rating:4.7, reviews:2020,
-    priority:"low", contact:"",
-    desc:"Cornwall's premier performance venue in Truro. Good for evening show packages — collect guests, attend performance, dinner in Truro, return. Niche but memorable for cultural clients.",
-    hours:"Mon–Sat 8am–11pm (show dependent)" },
-
-  { name:"Heron Inn", cat:"dining", label:"Riverside Gastropub",
-    addr:"Trenhaile Terrace, Malpas, Truro TR1 1SL", dist:32, rating:4.6, reviews:1341,
-    priority:"low", contact:"",
-    desc:"Beautiful riverside gastropub at Malpas creek — stunning waterside views, excellent food. Worth the journey for the right client. Pairs naturally with Hall for Cornwall or a Truro day. Parking is extremely tight — the chauffeur element is a genuine advantage here.",
-    hours:"Daily 10am–9pm" },
-
-  { name:"Carswell Beach Hut", cat:"prospect", label:"Private Rental — Prospect",
-    addr:"Carswell, Cornwall", dist:8, rating:null, reviews:null,
-    priority:"high", contact:"",
-    desc:"✦ PROSPECT — premium private beach hut rental attracting high nightly rates. Identify agent or owner and establish referral relationship. Guests staying here are ideal Halo Chauffeurs clients.",
-    hours:"Seasonal" },
-
-  { name:"Rumah Panjang, Trevone", cat:"prospect", label:"Private Rental — Prospect",
-    addr:"Trevone, Padstow PL28", dist:3, rating:null, reviews:null,
-    priority:"high", contact:"",
-    desc:"✦ PROSPECT — premium private rental commanding high nightly premiums. Leaflet drop or find the letting agent to establish referral contact. Very close to base — guests here are natural Halo Chauffeurs clients.",
-    hours:"Seasonal" },
-
-  { name:"Higher Halwyn Farm Cottages", cat:"prospect", label:"Private Rental — Prospect",
-    addr:"Nr Padstow, Cornwall", dist:5, rating:null, reviews:null,
-    priority:"high", contact:"",
-    desc:"✦ PROSPECT — premium farm cottage rental. Same strategy as Rumah Panjang — identify agent or owner and make contact. Rural guests seeking curated local experiences are an excellent fit.",
-    hours:"Seasonal" },
-
-  { name:"St Michael's Mount", cat:"attraction", label:"Iconic Landmark",
-    addr:"Marazion, Cornwall TR17", dist:55, rating:4.8, reviews:8000,
-    priority:"low", contact:"", badge:"Full Day",
-    desc:"Cornwall's most iconic landmark — tidal island castle with extraordinary views. A full bespoke day trip destination. Pairs perfectly with Penzance exploration or Polgoon Vineyard. Best offered as a full-day bespoke booking at £125/hr.",
-    hours:"Seasonal — check tidal access" },
-
-
-  // ═══ PASTIES ═══════════════════════════════════════════════════════════
-
-  { name:"Padstow Farm Shop", cat:"pasty", label:"Farm Shop & Bakery",
-    addr:"Trethillick Farm, Padstow PL28 8HJ", dist:1, rating:4.6, reviews:390,
-    priority:"high", contact:"", badge:"Closest",
-    desc:"Literally 1 mile from base — stunning fresh pasties from their on-site deli. Frequently mentioned as better than 'award-winning' ones. Also excellent for local produce, meat, cheese. A natural quick stop on any route.",
-    hours:"Tue–Sat 10am–4pm" },
-
-
-  { name:"Barnecutts Bakery (Padstow Harbour)", cat:"pasty", label:"Harbourside Bakery",
-    addr:"3 The Strand, Padstow PL28 8AJ", dist:0.3, rating:4.7, reviews:400,
-    priority:"high", contact:"", badge:"Harbour View",
-    desc:"Literally on Padstow harbour — stunning location right on The Strand. Part of the respected Barnecutts family bakery. Perfect quick stop for guests wanting pasties with a scenic harbour backdrop. Can't get much closer to base than this.",
-    hours:"Mon–Sat 7:30am–3pm" },
-
-  { name:"Barnecutts Bakery (Rock)", cat:"pasty", label:"Village Bakery",
-    addr:"Rock Rd, Rock, Wadebridge PL27 6NW", dist:4.5, rating:4.7, reviews:454,
-    priority:"high", contact:"",
-    desc:"Rock village location — excellent reviews, popular with locals. Known for large steak pasties and homemade bread. Often quieter than Padstow location. Combines well with Rock visits or ferry trips.",
-    hours:"Mon–Sat 7:30am–3pm" },
-
-  { name:"Pengenna Pasties", cat:"pasty", label:"Traditional Pasty Shop",
-    addr:"6 Atlantic Rd, Tintagel PL34 0DD", dist:12, rating:4.1, reviews:779,
-    priority:"high", contact:"",
-    desc:"Traditional Tintagel pasty shop with signature top-crimping. Perfect stop when visiting Tintagel Castle. Shortcrust-style pastry, generous filling. Takeaway counter in same building often faster and cheaper.",
-    hours:"Daily 9am–5pm" },
-
-  { name:"Cornish Maids", cat:"pasty", label:"Award-Quality Bakery",
-    addr:"2 Fore St, Camelford PL32 9PG", dist:13, rating:4.9, reviews:51,
-    priority:"high", contact:"", badge:"4.9★",
-    desc:"Near-perfect 4.9★ rating — locals rave about these pasties. Will do custom orders (no swede, no pepper, gluten-free) with notice. The 'miner's pasty' is their signature. Limited hours — Thu–Sat only.",
-    hours:"Thu–Sat 10am–1:30pm" },
-
-  { name:"Adams Pasties", cat:"pasty", label:"Artisan Bakery",
-    addr:"11 Fore St, Lostwithiel PL22 0BW", dist:15, rating:5.0, reviews:19,
-    priority:"medium", contact:"",
-    desc:"Perfect 5.0★ — reviewers call it 'the ultimate pasty'. Ample tender meat, creamy potatoes, perfectly seasoned, consistently excellent. Small batch artisan operation in charming Lostwithiel. Order ahead for collection.",
-    hours:"Tue–Fri 8am–4pm, Sat 8am–2pm" },
-
-  { name:"Ann's Pasties (Helston HQ)", cat:"pasty", label:"Bakery & Shop",
-    addr:"18, Tresprison Business Park, Helston TR13 0QD", dist:33, rating:4.5, reviews:347,
-    priority:"low", contact:"",
-    desc:"Ann's bakery HQ — some reviewers say these are Cornwall's best. Massive pasties with quality meat. Not easy to find (industrial estate) but worth it if heading south. Also has Porthleven location.",
-    hours:"Mon–Sat 10am–2pm" },
-
-  { name:"Ann's Pasties (Porthleven)", cat:"pasty", label:"Café & Bar",
-    addr:"Fore St, Porthleven, Helston TR13 9HQ", dist:35, rating:4.4, reviews:137,
-    priority:"low", contact:"",
-    desc:"Ann's café/bar in picturesque Porthleven harbour. Same excellent pasties as the HQ bakery. Can sit in with Seafoam lager. Combines well with visiting Philps bakery in same town.",
-    hours:"Daily 11am–2:30pm" },
-
-  { name:"Gear Farm Pasty Company", cat:"pasty", label:"Farm Bakery",
-    addr:"Gear Farm, St Martin, Helston TR12 6DE", dist:34, rating:4.9, reviews:714,
-    priority:"low", contact:"", badge:"4.9★",
-    desc:"Near-perfect 4.9★ with 700+ reviews — massive pasties made with care. Sells frozen and fresh. On-site veg stall with organic produce. Well worth the journey if heading to Lizard Peninsula. Real bargain under £5.",
-    hours:"Tue–Sat 10am–2pm" },
-
-  { name:"Philps", cat:"pasty", label:"Bakery",
-    addr:"1 Commercial Rd, Porthleven, Helston TR13 9JT", dist:36, rating:4.4, reviews:54,
-    priority:"low", contact:"",
-    desc:"Porthleven harbourside bakery — reviewers say 'best pasty in Cornwall'. Vegan option particularly praised. Stunning location combines well with Ann's and a harbour walk. Worth the drive south for the right client.",
-    hours:"Mon–Sat 9am–3pm" },
-
-
-
-  // ═══ HISTORIC SITES & VIEWPOINTS ═══════════════════════════════════════
-
-  { name:"Prideaux Place", cat:"historic", label:"Historic House & Gardens",
-    addr:"Prideaux Place, Padstow PL28 8RP", dist:0.5, rating:4.6, reviews:469,
-    priority:"high", contact:"", badge:"Closest",
-    desc:"Literally in Padstow — Elizabethan manor house owned by the same family since 1592. Guided tours of the house, stunning gardens, deer park with estuary views. Perfect for history enthusiasts. A real insider recommendation most visitors miss.",
-    hours:"Seasonal — check ahead" },
-
-  { name:"Castle an Dinas", cat:"historic", label:"Iron Age Hill Fort",
-    addr:"St Columb Major TR9 6JB", dist:8, rating:4.4, reviews:225,
-    priority:"high", contact:"",
-    desc:"Spectacular Iron Age hill fort with 360° panoramic views — coast to coast on clear days. Free access, large car park, short walk to summit. One of Cornwall's highest points. Perfect quick stop (20 min) between destinations.",
-    hours:"Always open — free" },
-
-  { name:"Roche Rock", cat:"historic", label:"Medieval Hermitage Ruins",
-    addr:"Roche, Saint Austell PL26 8HD", dist:11, rating:4.7, reviews:543,
-    priority:"high", contact:"", badge:"En Route",
-    desc:"Dramatic 15th-century chapel ruins perched atop a granite outcrop. Myths of hermits, lepers and legends. 360° views from the top. FREE. Perfect 20-min stop between Camel Valley and the coast — adds drama to any vineyard itinerary.",
-    hours:"Always open — free" },
-
-  { name:"Tintagel Castle", cat:"historic", label:"Legendary Arthurian Castle",
-    addr:"Castle Rd, Tintagel PL34 0HE", dist:12, rating:4.6, reviews:18152,
-    priority:"high", contact:"",
-    desc:"Cornwall's most legendary site — dramatic clifftop ruins linked to King Arthur. Spectacular bridge, Merlin's Cave, stunning Atlantic views. Allow 90+ minutes. English Heritage. Hugely popular with international visitors.",
-    hours:"Daily 10am–4pm (seasonal)",
-    lat:50.6673, lng:-4.7585 },
-
-  { name:"Restormel Castle", cat:"historic", label:"Norman Castle Ruins",
-    addr:"Restormel Rd, Lostwithiel PL22 0HN", dist:14, rating:4.5, reviews:1107,
-    priority:"medium", contact:"",
-    desc:"Perfectly circular Norman castle ruins — one of four chief Cornish castles. Views over River Fowey valley. The Black Prince stayed here. English Heritage. Combines well with Adams Pasties in Lostwithiel.",
-    hours:"Seasonal" },
-
-  { name:"St Agnes Beacon", cat:"historic", label:"Historic Viewpoint",
-    addr:"St Agnes TR5 0NU", dist:20, rating:4.9, reviews:800,
-    priority:"low", contact:"",
-    desc:"628ft high beacon used in Napoleonic Wars. Can see 32 church towers on clear days — 23 miles of coast visible. National Trust. Stunning 360° views. Best combined with St Agnes Heritage Coast visit or Philps pasties stop.",
-    hours:"Always open — NT car park" },
-
-
-  // ═══ CORE CATALOGUE VENUES ════════════════════════════════════════════
-
-  { name:"Padstow Escapes", cat:"rental", label:"Rental Agency",
-    addr:"9 Raleigh Rd, Padstow PL28 8ET", dist:0.4, rating:4.9, reviews:100,
-    priority:"high", contact:"", badge:"Closest",
-    desc:"Highly rated Padstow-based agency managing premium harbour-view properties. First contact — literally on your doorstep. 4.9★ from 100 reviews.",
-    hours:"Mon–Fri 10am–4pm" },
-
-  { name:"CRW Holiday Cottages", cat:"rental", label:"Rental Agency",
-    addr:"Radley House, Rock Rd, Rock PL27 6NW", dist:4.5, rating:4.8, reviews:148,
-    priority:"high", contact:"",
-    desc:"One of the biggest and best-reviewed agencies in the area. Manages premium Rock and Padstow properties. Key relationship to establish early.",
-    hours:"Mon–Fri 9am–5pm, Sat 9am–12pm" },
-
-  { name:"Shore Stays", cat:"rental", label:"Rental Agency",
-    addr:"Highfield Business Park, Pityme, St Minver PL27 6FE", dist:5.2, rating:5.0, reviews:44,
-    priority:"high", contact:"", badge:"5★ Rated",
-    desc:"Perfect 5.0 rating — boutique feel, ideal first agency to approach given smaller scale and premium positioning. Manage Constantine Bay premium properties.",
-    hours:"Mon–Fri 8am–4:30pm" },
-
-  { name:"Mariners Lettings", cat:"rental", label:"Rental Agency",
-    addr:"Rock Rd, Rock PL27 6JN", dist:5.8, rating:4.7, reviews:16,
-    priority:"high", contact:"",
-    desc:"Smaller boutique agency in Rock — good lower-stakes starting point. Very high-end location, smaller portfolio means a more personal relationship.",
-    hours:"Mon–Fri 9am–5pm, Sat 9am–12pm" },
-
-  { name:"Latitude50", cat:"rental", label:"Rental Agency",
-    addr:"Roserrow Units, Trewiston Ln, St Minver PL27 6PY", dist:6.0, rating:4.2, reviews:26,
-    priority:"medium", contact:"",
-    desc:"Manages Rock, Polzeath and Daymer Bay properties. Significant portfolio. Approach after initial wins with smaller agencies.",
-    hours:"Mon–Sat 9am–5pm" },
-
-  { name:"Padstow Breaks", cat:"rental", label:"Rental Agency",
-    addr:"48 Duke St, Padstow PL28 8AD", dist:0.6, rating:4.4, reviews:39,
-    priority:"medium", contact:"",
-    desc:"Central Padstow properties. Good volume of guests — useful for shoulder season bookings.",
-    hours:"Self check-in properties" },
-
-  { name:"Padstow Cottage Company", cat:"rental", label:"Rental Agency",
-    addr:"13 Porthilly View, Padstow PL28 8DH", dist:1.2, rating:4.1, reviews:17,
-    priority:"medium", contact:"",
-    desc:"Local Padstow-based, smaller operation. Approach as secondary priority once larger agencies are secured.",
-    hours:"Mon–Fri 9am–1pm" },
-
-  { name:"Paul Ainsworth at No.6", cat:"dining", label:"Fine Dining",
-    addr:"6 Middle St, Padstow PL28 8AP", dist:0.5, rating:4.8, reviews:817,
-    priority:"high", contact:"", badge:"Michelin ★",
-    desc:"Michelin star — the pinnacle of Padstow dining. Essential experience destination. Build relationship with reservations team for priority access for guests.",
-    hours:"Tue–Sat from 5pm (Thu–Sat lunch too)" },
-
-  { name:"The Seafood Restaurant", cat:"dining", label:"Fine Dining",
-    addr:"Riverside, Padstow PL28 8BY", dist:0.3, rating:4.5, reviews:2159,
-    priority:"high", contact:"", badge:"Iconic",
-    desc:"Rick Stein's flagship — the icon of Padstow. Every affluent visitor wants to experience this. Build a direct relationship with the reservations and front of house team.",
-    hours:"Daily lunch & dinner" },
-
-  { name:"St Petroc's Bistro", cat:"dining", label:"Bistro",
-    addr:"4 New St, Padstow PL28 8EA", dist:0.4, rating:4.3, reviews:714,
-    priority:"high", contact:"",
-    desc:"Rick Stein bistro — more accessible price point than Seafood Restaurant. Dog-friendly and relaxed. Great casual luxury lunch option for 2hr experiences.",
-    hours:"Tue–Sun lunch & dinner" },
-
-  { name:"Lewinnick Lodge", cat:"dining", label:"Coastal Dining",
-    addr:"Pentire Headland, Newquay", dist:14, rating:4.5, reviews:1800,
-    priority:"high", contact:"",
-    desc:"Spectacular clifftop location with ocean panorama — the most dramatic dining backdrop in North Cornwall. A perfect mid-route destination on 4–6hr itineraries.",
-    hours:"Daily all day" },
-
-  { name:"Outlaw's New Road", cat:"dining", label:"Fine Dining",
-    addr:"6 New Rd, Port Isaac PL29 3SB", dist:9, rating:4.7, reviews:408,
-    priority:"high", contact:"",
-    desc:"Nathan Outlaw's celebrated fish restaurant with harbour views over Port Isaac. Port Isaac village visit + lunch here = a near-perfect premium 4hr itinerary. Book well ahead.",
-    hours:"Tue–Sat, lunch & dinner" },
-
-  { name:"Barnaby's", cat:"dining", label:"Vineyard Restaurant",
-    addr:"Trevibban Mill, Nr Padstow PL27 7SE", dist:5.5, rating:null, reviews:null,
-    priority:"high", contact:"barnabys@prawnonthelawn.com",
-    desc:"Part of Trevibban Mill Vineyard — on-site restaurant perfect for pairing with tastings. Groups of 6+ should contact directly. Combines vineyard tour + dining in one location. Easter Sunday bookings and seasonal events available.",
-    hours:"Seasonal — check ahead", badge:"Vineyard Dining" },
-
-  { name:"Trevibban Mill Vineyard", cat:"vineyard", label:"Vineyard",
-    addr:"Trevibban Mill, Nr Padstow PL27 7SE", dist:5.5, rating:4.8, reviews:155,
-    priority:"high", contact:"", badge:"Closest Vineyard",
-    desc:"The closest vineyard to base — stunning estate, tours and tastings Thu–Sat. Boutique family-run operation with excellent wines and beautiful setting. On-site restaurant Barnaby's makes this perfect for tour + lunch combo. First vineyard to approach.",
-    hours:"Thu–Sat 12pm–5:30pm" },
-
-  { name:"George's Surf School", cat:"surf", label:"Surf School",
-    addr:"Polzeath Beach PL27 6TB", dist:7.5, rating:5.0, reviews:154,
-    priority:"high", contact:"", badge:"5★ Rated",
-    desc:"Perfect 5★ rating at Polzeath — the closest quality surf beach to Padstow. Retreat groups a speciality. Instructor-led, very professional operation.",
-    hours:"Daily 7am–9pm" },
-
-  { name:"Wavehunters Polzeath", cat:"surf", label:"Surf School",
-    addr:"Polzeath Beach PL27 6TB", dist:7.5, rating:5.0, reviews:306,
-    priority:"high", contact:"",
-    desc:"Excellent school — also offers wildlife boat trips from Rock (seals and dolphins). Great additional experience to fold into a coastal day itinerary.",
-    hours:"Daily 9am–5pm" },
-
-  { name:"Surf's Up Surf School", cat:"surf", label:"Surf School",
-    addr:"Polzeath Beach PL27 6TB", dist:7.5, rating:4.9, reviews:70,
-    priority:"medium", contact:"",
-    desc:"Third Polzeath option — useful when others are fully booked. Particularly praised for children and first-timers.",
-    hours:"Daily 9am–6pm" },
-
-  { name:"Wavehunters Watergate Bay", cat:"surf", label:"Surf School",
-    addr:"Watergate Bay, Newquay TR8 4AA", dist:13, rating:4.8, reviews:151,
-    priority:"high", contact:"",
-    desc:"Watergate Bay — bigger waves, more dramatic setting. Pairs perfectly with WAX bar or Lewinnick Lodge lunch. Core anchor for 6hr itineraries.",
-    hours:"Daily 9am–5pm" },
-
-  { name:"Westcountry Surf School", cat:"surf", label:"Surf School",
-    addr:"Watergate Bay, Newquay TR8 4AA", dist:13, rating:5.0, reviews:535,
-    priority:"high", contact:"", badge:"Top Rated",
-    desc:"Highest review count 5★ surf school in the area. Flexible scheduling, great instructors. Top choice for the Watergate Bay surf + dining combo itinerary.",
-    hours:"Daily 8am–9pm" },
-
-  { name:"Scarlet Hotel", cat:"hotel", label:"Luxury Hotel & Spa",
-    addr:"Tredragon Rd, Mawgan Porth TR8 4DQ", dist:11, rating:4.6, reviews:664,
-    priority:"high", contact:"",
-    desc:"Iconic eco-luxury clifftop spa hotel. Their guests are exactly your market. A referral partnership here would be extremely valuable — prioritise approaching their concierge.",
-    hours:"Open 24hrs" },
-
-  { name:"Bedruthan Hotel & Spa", cat:"hotel", label:"Hotel & Spa",
-    addr:"Trenance, Mawgan Porth TR8 4BU", dist:11, rating:4.4, reviews:1129,
-    priority:"high", contact:"",
-    desc:"Scarlet's sister hotel. Family-friendly luxury with a large guest base. Visit both Mawgan Porth hotels in a single meeting trip — they're next to each other.",
-    hours:"Open 24hrs" },
-
-  { name:"Trevose Head Lighthouse", cat:"attraction", label:"Scenic Viewpoint",
-    addr:"Trevose Head, Padstow", dist:4, rating:4.7, reviews:1200,
-    priority:"high", contact:"",
-    desc:"Spectacular headland viewpoint — dramatic sunsets, seals, sea birds. A quick 20min detour from base. Perfect finale for any evening experience. Guests always love it.",
-    hours:"Always open" },
-
-  { name:"Port Isaac Village", cat:"attraction", label:"Scenic Village",
-    addr:"Port Isaac PL29 3SB", dist:9, rating:4.9, reviews:5000,
-    priority:"high", contact:"",
-    desc:"Doc Martin filming location — hugely popular with visitors. Narrow cobbled streets, stunning harbour. Pairs perfectly with Outlaw's New Road for lunch.",
-    hours:"Always open" },
-
-  { name:"Bedruthan Steps", cat:"attraction", label:"Coastal Attraction",
-    addr:"Mawgan Porth TR8 4BQ", dist:11, rating:4.8, reviews:3000,
-    priority:"high", contact:"",
-    desc:"One of Cornwall's most dramatic natural landmarks. En route to Scarlet and Bedruthan Hotels — perfect scenic stop. National Trust site.",
-    hours:"NT car park access" },
-
-  { name:"Tintagel Castle", cat:"attraction", label:"Historic Attraction",
-    addr:"Tintagel PL34 0HE", dist:18, rating:4.7, reviews:8000,
-    priority:"medium", contact:"",
-    desc:"Legendary Arthurian clifftop ruins. Suits bespoke or 6hr+ itineraries. Particularly popular with international and American visitors.",
-    hours:"Daily (seasonal hours)" },
-];
-
-// ─────────────────────────────────────────────
-//  STATE  (localStorage for persistence)
-// ─────────────────────────────────────────────
-const load = k => { try { return JSON.parse(localStorage.getItem(k)||'{}'); } catch(e){ return {}; } };
-let metS    = load('halo_met');
-let contS   = load('halo_cont');
-let notesS  = load('halo_notes');
-const persist = () => {
-  localStorage.setItem('halo_met',   JSON.stringify(metS));
-  localStorage.setItem('halo_cont',  JSON.stringify(contS));
-  localStorage.setItem('halo_notes', JSON.stringify(notesS));
-};
-
+// ═══════════════════════════════════════════════════════════
+//  CONFIG — paste your Apps Script Web App URL here
+// ═══════════════════════════════════════════════════════════
+const API_URL = 'https://script.google.com/macros/s/AKfycbxj54d7Tm0FenCIvB3T9EkQQY59-7sikcR4gCweN0lxi6YHAMpLtns1plSXRLHNAURxyg/exec';
+
+let V = [];         // venues, loaded from the sheet
 let filt = 'all', srch = '', srt = 'dist';
+let editingId = null; // null = adding new, otherwise editing this id
+
+// ─────────────────────────────────────────────
+//  API HELPERS
+// ─────────────────────────────────────────────
+async function apiGet() {
+  const res = await fetch(API_URL);
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'Failed to load');
+  return data.venues;
+}
+
+async function apiPost(payload) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' }, // avoids CORS preflight on Apps Script
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'Save failed');
+  return data;
+}
+
+function setSyncStatus(state) {
+  const pill = document.getElementById('syncPill');
+  if (state === 'ok') {
+    pill.textContent = '☁️ Synced — live for the whole team';
+    pill.className = 'pill sync-ok';
+  } else if (state === 'saving') {
+    pill.textContent = '☁️ Saving…';
+    pill.className = 'pill';
+  } else {
+    pill.textContent = '⚠️ Not connected — check API URL';
+    pill.className = 'pill sync-bad';
+  }
+}
+
+async function loadVenues() {
+  try {
+    V = await apiGet();
+    setSyncStatus('ok');
+    render();
+  } catch (err) {
+    console.error(err);
+    setSyncStatus('bad');
+    document.getElementById('grid').innerHTML =
+      `<div class="empty"><h3>Couldn't load the catalogue</h3><p>${err.message}. Check the API_URL is set correctly in the page code.</p></div>`;
+  }
+}
 
 // ─────────────────────────────────────────────
 //  HELPERS
 // ─────────────────────────────────────────────
-const dc = d => d<=8 ? 'dr-close' : d<=20 ? 'dr-mid' : 'dr-far';
+const dc = d => d==null ? 'dr-far' : d<=8 ? 'dr-close' : d<=20 ? 'dr-mid' : 'dr-far';
 const pc = p => p==='high' ? 'pd-high' : p==='medium' ? 'pd-med' : 'pd-low';
 const pt = p => p==='high' ? 'High priority' : p==='medium' ? 'Medium priority' : 'Further afield';
 const starStr = r => r ? `<span class="stars">${'★'.repeat(Math.floor(r))}${r%1>=.5?'½':''}</span> ${r}` : '<span style="color:#bbb">No rating yet</span>';
 const enc = s => encodeURIComponent(s);
-const esc = s => s.replace(/'/g,"\\'");
 
 // ─────────────────────────────────────────────
 //  RENDER
@@ -541,68 +351,61 @@ function render() {
     const ms = !s || [v.name,v.label,v.addr,v.desc].some(f=>(f||'').toLowerCase().includes(s));
     return mc && ms;
   });
-  if(srt==='dist')     list.sort((a,b)=>a.dist-b.dist);
-  else if(srt==='priority') list.sort((a,b)=>po[a.priority]-po[b.priority]||a.dist-b.dist);
+  if(srt==='dist')     list.sort((a,b)=>(a.dist??999)-(b.dist??999));
+  else if(srt==='priority') list.sort((a,b)=>po[a.priority]-po[b.priority]||(a.dist??999)-(b.dist??999));
   else if(srt==='rating')   list.sort((a,b)=>(b.rating||0)-(a.rating||0));
   else list.sort((a,b)=>a.name.localeCompare(b.name));
 
   const grid = document.getElementById('grid');
   if(!list.length){
-    grid.innerHTML='<div class="empty"><h3>No venues found</h3><p>Try a different search or filter</p></div>';
+    grid.innerHTML='<div class="empty"><h3>No venues found</h3><p>Try a different search or filter, or add a new venue.</p></div>';
     stats(list); return;
   }
 
-  grid.innerHTML = list.map((v,i)=>{
-    const uid   = `v${i}_${v.name.replace(/\W/g,'')}`;
-    const isMet = !!metS[v.name];
-    const cont  = contS[v.name]!=null ? contS[v.name] : (v.contact||'');
-    const note  = notesS[v.name]!=null ? notesS[v.name] : '';
+  grid.innerHTML = list.map((v)=>{
+    const cont  = v.contact || '';
+    const note  = v.notes || '';
     const hasEmail = cont.includes('@');
     return `
 <div class="card">
   ${v.badge ? `<div class="card-badge">${v.badge}</div>` : ''}
   <div class="card-top">
     <div>
-      <div class="cat-tag ct-${v.cat}">${v.label}</div>
+      <div class="cat-tag ct-${v.cat}">${v.label||v.cat}</div>
       <div class="card-name">${v.name}</div>
     </div>
-    <div class="dist-ring ${dc(v.dist)}" title="~${v.dist} road miles">${v.dist}mi</div>
+    <div class="dist-ring ${dc(v.dist)}" title="~${v.dist??'?'} road miles">${v.dist!=null?v.dist+'mi':'?'}</div>
   </div>
   <div class="card-body">
-    <div class="card-addr">📍 ${v.addr}</div>
+    <div class="card-addr">📍 ${v.addr||'No address yet'}</div>
     <div class="card-meta">
-      <div class="mi">${starStr(v.rating)}${v.reviews?` <span>(${v.reviews.toLocaleString()})</span>`:''}</div>
+      <div class="mi">${starStr(v.rating)}${v.reviews?` <span>(${Number(v.reviews).toLocaleString()})</span>`:''}</div>
       ${v.hours?`<div class="mi">🕐 <strong>${v.hours}</strong></div>`:''}
     </div>
     <div class="prow">
       <div class="pdot ${pc(v.priority)}"></div>
       <div class="plabel">${pt(v.priority)}</div>
     </div>
-    <div class="desc">${v.desc}</div>
-
-    <div class="field-group">
-      <div class="field-label">📧 Contact / Email</div>
-      <input class="field-input" id="cont_${uid}" type="text"
-        placeholder="Name, email or phone…" value="${cont.replace(/"/g,'&quot;')}"
-        oninput="saveCont('${esc(v.name)}','${uid}',this.value)">
-    </div>
+    <div class="desc">${v.desc||'<em>No description yet</em>'}</div>
 
     <div class="field-group">
       <div class="field-label">
-        <span>📝 My Notes</span>
-        <span class="saved-flash" id="sf_${uid}">✓ Saved</span>
+        <span>📝 Team Notes</span>
+        <span class="saved-flash" id="sf_${v.id}">✓ Saved</span>
       </div>
-      <textarea class="field-textarea" id="note_${uid}"
+      <textarea class="field-textarea" id="note_${v.id}"
         placeholder="Meeting dates, key contacts, next steps…"
-        oninput="saveNote('${esc(v.name)}','${uid}',this.value)">${note}</textarea>
+        onblur="saveNote('${v.id}',this.value)">${note}</textarea>
     </div>
   </div>
-  <div class="card-actions" id="act_${uid}">
-    <button class="btn btn-map" onclick="window.open('https://www.google.com/maps/search/${enc(v.name+' '+v.addr)}','_blank')">🗺 Map</button>
-    <button class="btn btn-met ${isMet?'met':''}" id="met_${uid}" onclick="toggleMet('${esc(v.name)}','${uid}')">
-      ${isMet?'✓ Met':'○ Not yet met'}
+  <div class="card-actions" id="act_${v.id}">
+    <button class="btn btn-map" onclick="window.open('https://www.google.com/maps/search/${enc((v.name||'')+' '+(v.addr||''))}','_blank')">🗺 Map</button>
+    <button class="btn btn-met ${v.met?'met':''}" id="met_${v.id}" onclick="toggleMet('${v.id}')">
+      ${v.met?'✓ Met':'○ Not yet met'}
     </button>
     ${hasEmail?`<button class="btn btn-email" onclick="window.open('mailto:${cont}')">✉ Email</button>`:''}
+    <button class="btn btn-edit" onclick="openEdit('${v.id}')">✎ Edit</button>
+    <button class="btn btn-del" onclick="deleteVenue('${v.id}','${(v.name||'').replace(/'/g,"\\'")}')">🗑</button>
   </div>
 </div>`;
   }).join('');
@@ -610,53 +413,158 @@ function render() {
   stats(list);
 }
 
-// ─────────────────────────────────────────────
-//  ACTIONS
-// ─────────────────────────────────────────────
-function saveCont(name, uid, val) {
-  contS[name] = val;
-  persist();
-  flash(uid);
-  // Add email button dynamically if valid email added
-  const actions = document.getElementById(`act_${uid}`);
-  const existing = actions.querySelector('.btn-email');
-  if(val.includes('@') && !existing) {
-    const b = document.createElement('button');
-    b.className='btn btn-email';
-    b.textContent='✉ Email';
-    b.onclick=()=>window.open(`mailto:${val}`);
-    actions.appendChild(b);
-  } else if(!val.includes('@') && existing) {
-    existing.remove();
-  }
-}
-function saveNote(name, uid, val) {
-  notesS[name] = val;
-  persist();
-  flash(uid);
-}
-function flash(uid) {
-  const el = document.getElementById(`sf_${uid}`);
-  if(el){ el.classList.add('on'); setTimeout(()=>el.classList.remove('on'), 1800); }
-}
-function toggleMet(name, uid) {
-  metS[name] = !metS[name];
-  persist();
-  const btn = document.getElementById(`met_${uid}`);
-  if(btn){
-    btn.classList.toggle('met', metS[name]);
-    btn.textContent = metS[name] ? '✓ Met' : '○ Not yet met';
-  }
-  document.getElementById('sMet').textContent = Object.values(metS).filter(Boolean).length;
-}
 function stats(list) {
   document.getElementById('sH').textContent   = list.filter(v=>v.priority==='high').length;
   document.getElementById('sM').textContent   = list.filter(v=>v.priority==='medium').length;
   document.getElementById('sL').textContent   = list.filter(v=>v.priority==='low').length;
-  document.getElementById('sMet').textContent = Object.values(metS).filter(Boolean).length;
+  document.getElementById('sMet').textContent = V.filter(v=>v.met).length;
   document.getElementById('sVis').textContent = list.length;
   document.getElementById('sTotal').textContent = V.length;
 }
+
+// ─────────────────────────────────────────────
+//  LIVE ACTIONS (write straight back to the Sheet)
+// ─────────────────────────────────────────────
+async function saveNote(id, val) {
+  const v = V.find(x=>String(x.id)===String(id));
+  if(!v) return;
+  v.notes = val;
+  const flash = document.getElementById(`sf_${id}`);
+  if(flash){ flash.textContent='Saving…'; flash.classList.add('saving'); }
+  try {
+    await apiPost({ action:'update', venue: v });
+    if(flash){ flash.textContent='✓ Saved'; flash.classList.remove('saving'); flash.classList.add('on'); setTimeout(()=>flash.classList.remove('on'),1800); }
+  } catch(err) {
+    if(flash){ flash.textContent='⚠️ Failed to save'; }
+    console.error(err);
+  }
+}
+
+async function toggleMet(id) {
+  const v = V.find(x=>String(x.id)===String(id));
+  if(!v) return;
+  v.met = !v.met;
+  const btn = document.getElementById(`met_${id}`);
+  if(btn){ btn.classList.toggle('met', v.met); btn.textContent = v.met?'✓ Met':'○ Not yet met'; }
+  document.getElementById('sMet').textContent = V.filter(x=>x.met).length;
+  try {
+    await apiPost({ action:'update', venue: v });
+  } catch(err) {
+    console.error(err);
+    alert('Could not save — check your connection and try again.');
+  }
+}
+
+async function deleteVenue(id, name) {
+  if(!confirm(`Remove "${name}" from the catalogue? This can't be undone.`)) return;
+  try {
+    await apiPost({ action:'delete', id });
+    V = V.filter(x=>String(x.id)!==String(id));
+    render();
+  } catch(err) {
+    alert('Could not delete: ' + err.message);
+  }
+}
+
+// ─────────────────────────────────────────────
+//  ADD / EDIT MODAL
+// ─────────────────────────────────────────────
+const overlay = document.getElementById('modalOverlay');
+const fields = ['name','cat','label','addr','dist','priority','rating','reviews','contact','hours','badge','desc','notes'];
+
+function openAdd() {
+  editingId = null;
+  document.getElementById('modalTitle').textContent = 'Add a Venue';
+  fields.forEach(f => { const el = document.getElementById('f_'+f); if(el) el.value=''; });
+  document.getElementById('f_priority').value = 'medium';
+  document.getElementById('f_cat').value = 'dining';
+  document.getElementById('modalError').classList.remove('show');
+  overlay.classList.add('show');
+}
+
+function openEdit(id) {
+  const v = V.find(x=>String(x.id)===String(id));
+  if(!v) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = 'Edit Venue';
+  document.getElementById('f_name').value = v.name||'';
+  document.getElementById('f_cat').value = v.cat||'dining';
+  document.getElementById('f_label').value = v.label||'';
+  document.getElementById('f_addr').value = v.addr||'';
+  document.getElementById('f_dist').value = v.dist??'';
+  document.getElementById('f_priority').value = v.priority||'medium';
+  document.getElementById('f_rating').value = v.rating??'';
+  document.getElementById('f_reviews').value = v.reviews??'';
+  document.getElementById('f_contact').value = v.contact||'';
+  document.getElementById('f_hours').value = v.hours||'';
+  document.getElementById('f_badge').value = v.badge||'';
+  document.getElementById('f_desc').value = v.desc||'';
+  document.getElementById('f_notes').value = v.notes||'';
+  document.getElementById('modalError').classList.remove('show');
+  overlay.classList.add('show');
+}
+
+function closeModal() {
+  overlay.classList.remove('show');
+}
+
+async function saveModal() {
+  const name = document.getElementById('f_name').value.trim();
+  const cat = document.getElementById('f_cat').value;
+  const errEl = document.getElementById('modalError');
+
+  if(!name) {
+    errEl.textContent = 'Please enter a venue name.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  const venue = {
+    id: editingId,
+    name,
+    cat,
+    label: document.getElementById('f_label').value.trim(),
+    addr: document.getElementById('f_addr').value.trim(),
+    dist: document.getElementById('f_dist').value ? Number(document.getElementById('f_dist').value) : '',
+    priority: document.getElementById('f_priority').value,
+    rating: document.getElementById('f_rating').value ? Number(document.getElementById('f_rating').value) : '',
+    reviews: document.getElementById('f_reviews').value ? Number(document.getElementById('f_reviews').value) : '',
+    contact: document.getElementById('f_contact').value.trim(),
+    hours: document.getElementById('f_hours').value.trim(),
+    badge: document.getElementById('f_badge').value.trim(),
+    desc: document.getElementById('f_desc').value.trim(),
+    notes: document.getElementById('f_notes').value.trim(),
+    met: editingId ? (V.find(x=>String(x.id)===String(editingId))?.met || false) : false
+  };
+
+  const saveBtn = document.getElementById('modalSave');
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Saving…';
+
+  try {
+    if (editingId) {
+      await apiPost({ action:'update', venue });
+      const idx = V.findIndex(x=>String(x.id)===String(editingId));
+      if(idx>-1) V[idx] = venue;
+    } else {
+      await apiPost({ action:'add', venue });
+      await loadVenues(); // reload to pick up the new server-assigned id
+    }
+    closeModal();
+    render();
+  } catch(err) {
+    errEl.textContent = 'Could not save: ' + err.message;
+    errEl.classList.add('show');
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Save Venue';
+  }
+}
+
+document.getElementById('addBtn').addEventListener('click', openAdd);
+document.getElementById('modalCancel').addEventListener('click', closeModal);
+document.getElementById('modalSave').addEventListener('click', saveModal);
+overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeModal(); });
 
 // ─────────────────────────────────────────────
 //  CONTROLS
@@ -672,7 +580,13 @@ document.querySelectorAll('.fb').forEach(b=>{
 document.getElementById('searchEl').addEventListener('input',e=>{srch=e.target.value;render();});
 document.getElementById('sortSel').addEventListener('change',e=>{srt=e.target.value;render();});
 
-render();
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+loadVenues();
+// Refresh from the sheet every 30 seconds so team members see each other's changes
+setInterval(loadVenues, 30000);
 </script>
+
 </body>
 </html>
